@@ -1,0 +1,57 @@
+
+name: Build NixoVisuals
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Fabric Mod
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+
+      - name: Prepare Source Files
+        run: |
+          mkdir -p src/main/java
+          mkdir -p src/main/resources
+          cp ./*.java src/main/java/
+          cp fabric.mod.json src/main/resources/
+
+      - name: Build Fabric Mod
+        run: gradle build --no-daemon
+
+      - name: Verify JAR
+        run: |
+          echo "Checking generated JAR..."
+          ls -lah build/libs/
+          test -n "$(find build/libs -maxdepth 1 -name '*.jar' ! -name '*-sources.jar' ! -name '*-dev.jar')"
+
+      - name: Upload Fabric Mod
+        uses: actions/upload-artifact@v4
+        with:
+          name: NixoVisuals-Fabric-1.21.11
+          path: build/libs/*.jar
+          if-no-files-found: error
