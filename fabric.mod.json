@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "pvpvisuals",
+  "version": "${version}",
+  "name": "PvP Visuals",
+  "description": "Konfigurierbare PvP-Visuals: Crosshair, Target HUD, Hit-Effekte, Combo, Damage-Flash, Jump Circle, Trails, World Particles. Alles im Mod Menu einstellbar.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.pvpvisuals.PvPVisualsClient"],
+    "modmenu": ["dev.pvpvisuals.ModMenuIntegration"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "recommends": { "modmenu": "*" }
+}
